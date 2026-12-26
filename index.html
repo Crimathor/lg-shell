@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<title>LG SHELL 5.2.5</title>
+<style>
+:root{color-scheme:dark;--ink:#fff8e9;--muted:#e4e6df;--line:rgba(255,255,255,.48);--glass:rgba(31,48,58,.56);--gold:#ffe5a0;--sky1:#173d61;--sky2:#70b8ce;--glow:#f5d99b;}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;color:var(--ink);font-family:Arial,Helvetica,sans-serif;background:transparent}
+body{position:relative;isolation:isolate}
+/* Compatibility fallbacks for the webOS 4.10 browser */
+.clock{font-size:150px}
+#appDock{height:190px}
+#deviceDock{width:300px}
+
+#scene{display:block;position:absolute;top:0;right:0;bottom:0;left:0;z-index:0;overflow:hidden;background:linear-gradient(180deg,#07152f 0%,#233e67 58%,#101d35 100%);transition:background 3s ease}
+#scene:before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 72% 24%,rgba(255,241,190,.48),transparent 25%),linear-gradient(180deg,transparent 48%,rgba(27,52,48,.10) 100%);pointer-events:none;transition:background 3s ease}
+#scene:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.34;background:linear-gradient(115deg,rgba(255,255,255,.10),transparent 35%,rgba(8,24,42,.12));mix-blend-mode:soft-light;transition:opacity 3s ease}
+#sun{position:absolute;left:70%;top:19%;width:clamp(74px,10vw,170px);height:clamp(74px,10vw,170px);border-radius:50%;background:#ffe9b3;box-shadow:0 0 55px 20px rgba(255,221,157,.35);transition:all 3s ease}
+#moon{position:absolute;left:72%;top:17%;width:clamp(58px,7vw,112px);height:clamp(58px,7vw,112px);border-radius:50%;background:#f4f0dc;box-shadow:0 0 42px 12px rgba(219,232,255,.25);opacity:0;transition:all 3s ease}
+.cloud{position:absolute;top:25%;left:18%;width:180px;height:42px;border-radius:50px;background:rgba(255,255,255,.42);filter:blur(1px);opacity:.7;animation:drift 75s linear infinite}
+.cloud:before,.cloud:after{content:"";position:absolute;bottom:8px;border-radius:50%;background:inherit}.cloud:before{width:75px;height:75px;left:25px}.cloud:after{width:58px;height:58px;left:82px}
+.cloud.c2{top:39%;left:62%;transform:scale(.7);opacity:.35;animation-duration:100s;animation-direction:reverse}
+@keyframes drift{from{margin-left:-5vw}to{margin-left:18vw}}
+.hill{position:absolute;left:-8%;width:116%;border-radius:50% 50% 0 0/24% 24% 0 0;transition:background 3s ease}
+.hill.back{height:34%;bottom:11%;background:linear-gradient(180deg,#477d76,#285c58);transform:rotate(-2deg)}
+.hill.front{height:27%;bottom:-4%;background:linear-gradient(180deg,#315f4d,#183d3b);transform:rotate(2deg)}
+#village{position:absolute;bottom:12%;left:12%;width:76%;height:24%;opacity:.9;transition:filter 3s ease}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.28;z-index:1}
+/* Four distinct illustrated atmospheres: dawn, bright day, sunset and starry night. */
+
+/* 5.2.4: richer storybook scenery and larger lower app tiles */
+#scene:before{
+ background:
+  radial-gradient(ellipse at 74% 21%,rgba(255,244,204,.42),transparent 18%),
+  radial-gradient(ellipse at 18% 28%,rgba(255,255,255,.16),transparent 25%),
+  linear-gradient(180deg,rgba(255,255,255,.08),transparent 45%,rgba(7,25,34,.10));
+}
+#scene:after{
+ opacity:.52;
+ background:
+  radial-gradient(ellipse at 50% 88%,rgba(12,39,43,.22),transparent 44%),
+  linear-gradient(180deg,transparent 45%,rgba(10,31,37,.10) 100%);
+}
+.hill.back{
+ height:39%;
+ bottom:10%;
+ left:-10%;
+ width:120%;
+ border-radius:50% 50% 0 0/19% 19% 0 0;
+ background:linear-gradient(180deg,#7d9d78,#527b68);
+}
+.hill.front{
+ height:31%;
+ bottom:-5%;
+ left:-9%;
+ width:118%;
+ border-radius:50% 50% 0 0/23% 23% 0 0;
+ background:linear-gradient(180deg,#47745a,#214b48);
+}
+#village{
+ bottom:10%;
+ height:32%;
+ left:7%;
+ width:86%;
+ opacity:1;
+ filter:drop-shadow(0 8px 8px rgba(8,24,30,.18));
+}
+#appDock{
+ height:clamp(205px,23vh,250px);
+ width:78%;
+ gap:16px;
+ padding:15px;
+}
+#appDock .tile{gap:9px;padding:10px 8px}
+#appDock .tile .ico{
+ width:160px;height:120px;flex:0 0 120px;
+ border-radius:18px;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.42),0 8px 20px rgba(8,22,28,.24);
+}
+#appDock .tile .name{font-size:clamp(18px,1.5vw,25px)}
+body[data-period="morning"] #scene:before{
+ background:
+  radial-gradient(ellipse at 18% 27%,rgba(255,239,197,.70),transparent 25%),
+  radial-gradient(ellipse at 77% 18%,rgba(255,224,190,.30),transparent 22%),
+  linear-gradient(180deg,rgba(255,210,183,.12),rgba(255,231,196,.08) 50%,rgba(65,65,68,.10));
+}
+body[data-period="morning"] .hill.back{background:linear-gradient(180deg,#a9ae86,#6d9279)}
+body[data-period="morning"] .hill.front{background:linear-gradient(180deg,#64876a,#315c50)}
+body[data-period="morning"] #village{filter:drop-shadow(0 8px 8px rgba(76,45,38,.22)) sepia(.10)}
+body[data-period="day"] #scene:before{
+ background:
+  radial-gradient(ellipse at 76% 18%,rgba(255,249,207,.58),transparent 19%),
+  radial-gradient(ellipse at 16% 22%,rgba(255,255,255,.22),transparent 25%),
+  linear-gradient(180deg,rgba(255,255,255,.05),transparent 48%,rgba(28,85,62,.08));
+}
+body[data-period="day"] .hill.back{background:linear-gradient(180deg,#80a96d,#477d61)}
+body[data-period="day"] .hill.front{background:linear-gradient(180deg,#4c8656,#205548)}
+body[data-period="day"] #village{filter:drop-shadow(0 8px 8px rgba(22,57,42,.22))}
+body[data-period="evening"] #scene:before{
+ background:
+  radial-gradient(ellipse at 79% 30%,rgba(255,177,128,.48),transparent 23%),
+  linear-gradient(180deg,rgba(109,77,132,.10),rgba(246,164,119,.14) 53%,rgba(32,26,54,.22));
+}
+body[data-period="evening"] .hill.back{background:linear-gradient(180deg,#80617a,#514b68)}
+body[data-period="evening"] .hill.front{background:linear-gradient(180deg,#55475f,#292e4a)}
+body[data-period="evening"] #village{filter:drop-shadow(0 8px 9px rgba(12,14,35,.30)) sepia(.22)}
+body[data-period="night"] #scene:before{
+ background:
+  radial-gradient(ellipse at 78% 16%,rgba(152,184,235,.22),transparent 22%),
+  linear-gradient(180deg,rgba(5,13,35,.05),rgba(8,22,47,.12) 50%,rgba(5,15,31,.38));
+}
+body[data-period="night"] .hill.back{background:linear-gradient(180deg,#314f6b,#1d3853)}
+body[data-period="night"] .hill.front{background:linear-gradient(180deg,#203f50,#0a2037)}
+body[data-period="night"] #village{filter:brightness(.62) drop-shadow(0 0 12px rgba(255,209,137,.20))}
+@media screen and (max-width: 1280px){
+ #appDock{width:82%;gap:10px}
+ #appDock .tile .ico{width:140px;height:108px;flex-basis:108px}
+}
+
+body[data-period="morning"]{--sky1:#c77f86;--sky2:#f6c99c;--glow:#ffe4ae}
+body[data-period="morning"] #scene{background:linear-gradient(180deg,#c77f86 0%,#f6c99c 58%,#52776a 100%)}
+body[data-period="morning"] #scene:before{background:radial-gradient(ellipse at 19% 34%,rgba(255,239,190,.62),transparent 23%),linear-gradient(180deg,rgba(255,190,166,.08),rgba(255,225,184,.08) 48%,rgba(73,68,78,.16))}
+body[data-period="morning"] #sun{left:18%;top:24%;width:clamp(105px,12vw,195px);height:clamp(105px,12vw,195px);opacity:.98;background:#fff0c7;box-shadow:0 0 75px 30px rgba(255,203,148,.42)}
+body[data-period="morning"] .cloud{background:rgba(255,235,220,.48);opacity:.75}
+body[data-period="morning"] .hill.back{background:linear-gradient(180deg,#9aa88a,#658779)}
+body[data-period="morning"] .hill.front{background:linear-gradient(180deg,#52776a,#294f4d)}
+body[data-period="day"]{--sky1:#2586b4;--sky2:#a8dfdf;--glow:#fff0bd}
+body[data-period="day"] #scene{background:linear-gradient(180deg,#2586b4 0%,#a8dfdf 58%,#39775a 100%)}
+body[data-period="day"] #scene:before{background:radial-gradient(ellipse at 72% 20%,rgba(255,250,214,.65),transparent 27%),linear-gradient(180deg,rgba(255,255,255,.05),transparent 52%,rgba(29,82,74,.12))}
+body[data-period="day"] #sun{left:69%;top:13%;opacity:1;background:#fff3c8;box-shadow:0 0 78px 32px rgba(255,235,166,.43)}
+body[data-period="day"] .cloud{background:rgba(255,255,255,.62);opacity:.72}
+body[data-period="day"] .hill.back{background:linear-gradient(180deg,#80b87d,#438768)}
+body[data-period="day"] .hill.front{background:linear-gradient(180deg,#39775a,#19483f)}
+body[data-period="evening"]{--sky1:#514b83;--sky2:#e58d78;--glow:#ffc18c}
+body[data-period="evening"] #scene{background:linear-gradient(180deg,#514b83 0%,#e58d78 58%,#292f4c 100%)}
+body[data-period="evening"] #scene:before{background:radial-gradient(ellipse at 77% 49%,rgba(255,196,139,.56),transparent 27%),linear-gradient(180deg,rgba(62,49,100,.08),rgba(235,130,113,.12) 55%,rgba(47,39,73,.25))}
+body[data-period="evening"] #sun{left:76%;top:48%;width:clamp(105px,13vw,205px);height:clamp(105px,13vw,205px);background:#ffd09b;box-shadow:0 0 85px 34px rgba(255,157,120,.42)}
+body[data-period="evening"] .cloud{background:rgba(255,194,183,.36);opacity:.58}
+body[data-period="evening"] .hill.back{background:linear-gradient(180deg,#80677c,#514b70)}
+body[data-period="evening"] .hill.front{background:linear-gradient(180deg,#51445e,#292f4c)}
+body[data-period="night"]{--sky1:#07152f;--sky2:#233e67;--glow:#c8d9f5}
+body[data-period="night"] #scene{background:linear-gradient(180deg,#07152f 0%,#233e67 58%,#0b2137 100%)}
+body[data-period="night"] #scene:before{background:radial-gradient(ellipse at 77% 17%,rgba(137,174,225,.22),transparent 24%),linear-gradient(180deg,rgba(5,13,35,.05),rgba(8,22,47,.16) 56%,rgba(5,15,31,.45))}
+body[data-period="night"] #sun{opacity:0;transform:translateY(25vh)}
+body[data-period="night"] #moon{opacity:1;left:76%;top:13%;box-shadow:0 0 58px 20px rgba(190,216,255,.28)}
+body[data-period="night"] .cloud{background:rgba(172,195,225,.18);opacity:.28}
+body[data-period="night"] .hill.back{background:linear-gradient(180deg,#294b65,#182f4b)}
+body[data-period="night"] .hill.front{background:linear-gradient(180deg,#1c3b4a,#0b2137)}
+body[data-period="night"] #stars{opacity:.96}
+body[data-period="morning"] #stars{opacity:.12}
+body[data-period="day"] #stars{opacity:0}
+body[data-period="evening"] #stars{opacity:.32}
+header{position:absolute;z-index:3;top:0;left:0;right:0;padding:4.5vh 4.2vw;pointer-events:none}
+.topbar .status{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.clock{font-size:clamp(104px,11vw,190px);font-weight:800;font-variant-numeric:tabular-nums;line-height:.92;letter-spacing:-.055em;text-shadow:0 4px 28px rgba(8,24,36,.32);color:#fffdf4;white-space:nowrap}
+.dock{position:absolute;z-index:4;display:flex;gap:10px;padding:10px;border:1px solid rgba(255,255,255,.42);border-radius:22px;background:rgba(10,22,38,.58);backdrop-filter:blur(14px);box-shadow:0 14px 40px rgba(0,0,0,.30);min-width:0}
+#deviceDock{top:5%;right:3.5%;left:auto;bottom:auto;width:clamp(250px,20vw,330px);height:auto;display:flex;flex-direction:column;align-items:stretch;gap:12px;padding:12px}
+#appDock{left:4.5%;right:auto;width:74%;bottom:4%;height:clamp(174px,20vh,218px);display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;align-items:stretch;padding:13px}
+.tile{position:relative;min-width:0;min-height:0;border:1px solid rgba(255,255,255,.46);border-radius:16px;background:linear-gradient(145deg,rgba(244,239,218,.22),rgba(21,43,54,.56));display:flex;align-items:center;justify-content:center;gap:9px;cursor:pointer;outline:none;color:#fffdf3;padding:10px;box-shadow:0 7px 20px rgba(8,22,28,.18);overflow:hidden;transition:background .25s,border-color .25s,transform .25s,box-shadow .25s}
+#deviceDock .tile{width:100%;height:82px;flex:0 0 82px;flex-direction:row;justify-content:flex-start;gap:14px;padding:9px 13px;border-radius:16px}
+#appDock .tile{height:100%;flex-direction:column;gap:7px;padding:8px 6px;border-radius:16px}
+.tile .ico{width:66px;height:50px;flex:0 0 66px;display:flex;align-items:center;justify-content:center;line-height:1;border-radius:9px;background:var(--icon-bg,#587a82);box-shadow:inset 0 1px 0 rgba(255,255,255,.35),0 4px 12px rgba(8,22,28,.18);overflow:hidden}
+#deviceDock .tile .ico{width:76px;height:72px;flex-basis:76px;border-radius:13px}
+#appDock .tile .ico{width:138px;height:100px;flex:0 0 100px;border-radius:16px}
+.tile .ico svg{width:78%;height:78%;display:block;overflow:visible;flex:0 0 auto}
+#appDock .tile .ico svg{width:86%;height:86%}
+#deviceDock .tile .ico svg{width:82%;height:82%}
+.tile .ico svg *{vector-effect:non-scaling-stroke}
+.tile .name{display:block;min-width:0;width:100%;font-size:clamp(14px,1.05vw,19px);font-weight:700;line-height:1.15;text-align:center;white-space:nowrap;letter-spacing:.01em;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 5px rgba(0,0,0,.4)}
+#deviceDock .tile .name{flex:1 1 auto;text-align:left;font-size:clamp(17px,1.3vw,22px)}
+#appDock .tile .name{font-size:clamp(17px,1.35vw,23px);letter-spacing:.015em}
+.xbox{--glow:#72d88d;--icon-bg:#367b54}.pc{--glow:#e8c38c;--icon-bg:#55758a}.kino{--glow:#f5b77b;--icon-bg:#ba7954}.vk{--glow:#9ac8ef;--icon-bg:#477eaa}.twitch{--glow:#c6a9ed;--icon-bg:#75618e}.youtube{--glow:#f0a2a0;--icon-bg:#a65d58}.browser{--glow:#a8d7dc;--icon-bg:#477f88}.exit{--glow:#d7e2f2;--icon-bg:#657786}
+.tile.selected,.tile:focus{border:2px solid var(--glow,#fff);background:linear-gradient(145deg,rgba(255,244,218,.40),rgba(18,34,54,.88));box-shadow:0 0 0 2px rgba(255,255,255,.26),0 0 18px 4px var(--glow,#ffffff),0 0 34px rgba(255,255,255,.22),0 12px 30px rgba(0,0,0,.42);transform:translateY(-3px);transition:box-shadow .22s ease,transform .22s ease,background .22s ease,border-color .22s ease}
+.modal{display:none;position:absolute;inset:0;z-index:10;align-items:center;justify-content:center;background:rgba(8,18,28,.65);padding:24px}.modal.show{display:flex}.panel{width:min(720px,88vw);padding:30px 34px;border-radius:22px;background:rgba(35,55,62,.96);border:1px solid rgba(255,255,255,.45);box-shadow:0 25px 80px rgba(0,0,0,.3)}.panel h2{margin:0 0 14px;font-size:27px}.panel p{white-space:pre-line;color:#f0eee3;line-height:1.65;font-size:17px}.panel button{margin-top:8px;padding:12px 25px;border:0;border-radius:14px;background:#f4e3bf;color:#253943;font-weight:700;font-size:15px}
+@media(max-width:1100px){#appDock{left:4%;width:78%;gap:8px}#deviceDock{width:clamp(220px,22vw,270px)}#appDock .tile .ico{width:clamp(92px,10vw,122px);height:clamp(68px,8vw,88px);flex-basis:clamp(68px,8vw,88px)}}
+@media(max-width:760px){header{padding:3vh 4vw}.clock{font-size:clamp(76px,13vw,120px)}#deviceDock{top:4%;right:3%;width:210px;gap:7px;padding:8px}#deviceDock .tile{height:66px;flex-basis:66px;gap:8px;padding:6px}#deviceDock .tile .ico{width:54px;height:52px;flex-basis:54px}#deviceDock .tile .name{font-size:13px}#appDock{left:3%;width:94%;right:auto;bottom:3%;height:142px;gap:5px;padding:7px}#appDock .tile{padding:5px 2px;gap:5px}#appDock .tile .ico{width:clamp(58px,13vw,86px);height:clamp(48px,10vw,68px);flex-basis:clamp(48px,10vw,68px)}#appDock .tile .name{font-size:clamp(11px,1.7vw,14px)}}
+@media(max-height:700px){header{padding-top:3vh}.clock{font-size:clamp(90px,9vw,150px)}#appDock{height:clamp(142px,20vh,168px);bottom:3%}#deviceDock{top:4%;gap:8px}#deviceDock .tile{height:72px;flex-basis:72px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+
+/* LG SHELL 5.2.5 — cinematic four-atmosphere background set */
+#scene{background-image:url("bg_night.jpg");background-size:cover;background-position:center center;background-repeat:no-repeat;transition:background-image 1.8s ease;}
+#scene:before{background:linear-gradient(180deg,rgba(4,12,30,.05),rgba(4,12,30,.04) 55%,rgba(4,12,30,.28));opacity:1;mix-blend-mode:normal;}
+#scene:after{background:linear-gradient(0deg,rgba(4,10,24,.24),transparent 42%);opacity:1;mix-blend-mode:normal;}
+#sun,#moon,.cloud,.hill,#village,#stars{display:none!important;}
+body[data-period="morning"] #scene{background-image:url("bg_morning.jpg");}
+body[data-period="day"] #scene{background-image:url("bg_day.jpg");}
+body[data-period="evening"] #scene{background-image:url("bg_evening.jpg");}
+body[data-period="night"] #scene{background-image:url("bg_night.jpg");}
+#appDock{left:4.5%;right:auto;width:74%;bottom:4%;}
+#appDock .tile .ico{width:160px;height:120px;flex-basis:120px;}
+#deviceDock{top:5%;right:3.5%;left:auto;}
+@media screen and (max-width:1280px){#appDock{width:82%;gap:10px}#appDock .tile .ico{width:140px;height:108px;flex-basis:108px}}
+
+
+/* LG SHELL 5.2.6: darker glass panels, crossfade, selected-tile glow */
+#scene{position:absolute;}
+#sceneFade{
+ position:absolute;top:0;right:0;bottom:0;left:0;z-index:2;
+ background-position:center center;background-size:cover;background-repeat:no-repeat;
+ opacity:0;pointer-events:none;
+ -webkit-transition:opacity 1.15s ease;transition:opacity 1.15s ease;
+}
+.dock{
+ background:rgba(7,18,34,.64);
+ border-color:rgba(220,237,255,.48);
+ box-shadow:0 14px 42px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.10);
+}
+.tile.selected,.tile:focus{
+ box-shadow:0 0 0 2px rgba(255,255,255,.32),
+            0 0 15px 3px var(--glow,#fff),
+            0 0 30px rgba(255,255,255,.20),
+            0 12px 30px rgba(0,0,0,.42);
+}
+
+</style>
+</head>
+<body data-period="night">
+<div id="scene" aria-hidden="true">
+ <div id="sceneFade"></div>
+ <div id="sun"></div><div id="moon"></div><div class="cloud"></div><div class="cloud c2"></div>
+ <div class="hill back"></div><div class="hill front"></div>
+ <svg id="village" viewBox="0 0 1200 300" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+ <g opacity=".34" fill="#d9e8d0">
+  <path d="M0 205L150 98l92 75 125-115 130 145 120-92 105 85 120-118 135 118 110-72 113 82v94H0z"/>
+ </g>
+ <g fill="#31584e" opacity=".82">
+  <path d="M0 270L65 170l54 100 74-135 76 135z"/>
+  <path d="M925 274l74-145 76 145 48-92 57 92z"/>
+ </g>
+ <g fill="#29483f" opacity=".96">
+  <path d="M120 278V196l52-39 52 39v82z"/>
+  <path d="M108 199l64-52 64 52z" fill="#725d55"/>
+  <rect x="160" y="221" width="23" height="57" fill="#f3cf91" opacity=".78"/>
+  <path d="M820 278V190l58-44 58 44v88z"/>
+  <path d="M807 194l71-58 71 58z" fill="#766158"/>
+  <rect x="866" y="220" width="25" height="58" fill="#f3cf91" opacity=".78"/>
+  <path d="M430 278V220l40-30 40 30v58z"/>
+  <path d="M420 222l50-42 50 42z" fill="#80665a"/>
+ </g>
+ <g fill="#d8c6a2" opacity=".96">
+  <path d="M520 278V126h160v152z"/>
+  <path d="M505 132l95-76 95 76z"/>
+  <path d="M550 126V83l25-24 25 24v43z"/>
+  <path d="M625 126V83l25-24 25 24v43z"/>
+  <path d="M586 278v-68q14-24 28 0v68z" fill="#6a4b43"/>
+ </g>
+ <g fill="#b9a17c">
+  <path d="M540 132h22v26h-22zM638 132h22v26h-22zM582 164h24v30h-24z"/>
+ </g>
+ <g fill="#f8dca6" opacity=".95">
+  <rect x="167" y="232" width="9" height="14"/><rect x="875" y="231" width="10" height="15"/>
+  <rect x="547" y="139" width="8" height="13"/><rect x="645" y="139" width="8" height="13"/>
+ </g>
+ <g fill="#183d38">
+  <path d="M0 290l30-95 30 95zM38 290l36-120 36 120zM1050 290l38-118 38 118zM1105 290l42-135 42 135z"/>
+ </g>
+ <g fill="#d9e8d0" opacity=".45">
+  <path d="M0 285q170-24 320 0t320 0 320 0 240 0v15H0z"/>
+ </g>
+</svg>
+</div>
+<canvas id="stars"></canvas>
+<header class="topbar">
+ <div class="status">
+  <div class="clock" id="clock">--:--</div>
+ </div>
+</header>
+<section class="dock deviceDock" id="deviceDock" aria-label="Подключённые устройства">
+ <button class="tile xbox selected" data-action="hdmi1" aria-label="Xbox, HDMI 1"><span class="ico"><span class="wordmark xbox-word">XBOX</span></span><span class="name">XBOX · HDMI 1</span></button>
+ <button class="tile pc" data-action="hdmi2" aria-label="ПК, HDMI 2"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true">
+<rect x="7" y="13" width="62" height="48" rx="5" fill="none" stroke="#fff" stroke-width="6"/>
+<path d="M27 77h22M38 61v16M20 77h36" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<rect x="74" y="20" width="19" height="62" rx="4" fill="none" stroke="#fff" stroke-width="5"/>
+<circle cx="83.5" cy="70" r="2.8" fill="#fff"/>
+</svg></span><span class="name">ПК · HDMI 2</span></button>
+ <button class="tile exit" data-action="exit"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M53 18H24a8 8 0 0 0-8 8v48a8 8 0 0 0 8 8h29" fill="none" stroke="white" stroke-width="7" stroke-linecap="round"/><path d="M48 50h39m-15-15 15 15-15 15" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="name">ВЫХОД</span></button>
+</section>
+<section class="dock appDock" id="appDock" aria-label="Приложения">
+ <button class="tile kino" data-action="kinopoisk"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true">
+<path d="M18 22h64a8 8 0 0 1 8 8v40a8 8 0 0 1-8 8H18a8 8 0 0 1-8-8V30a8 8 0 0 1 8-8Z" fill="none" stroke="#fff" stroke-width="6"/>
+<path d="M10 42h80" stroke="#fff" stroke-width="5"/>
+<path d="m43 50 22 13-22 13z" fill="#fff"/>
+<path d="M28 22v20M72 22v20" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</svg></span><span class="name">КИНОПОИСК</span></button>
+ <button class="tile vk" data-action="vk"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true">
+<text x="50" y="68" text-anchor="middle" font-family="Arial, sans-serif" font-size="54" font-weight="800" letter-spacing="-5" fill="#fff">VK</text>
+</svg></span><span class="name">VK ВИДЕО</span></button>
+ <button class="tile twitch" data-action="twitch"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 14h68v53H55L37 84V67H20z" fill="none" stroke="white" stroke-width="7" stroke-linejoin="round"/><path d="M43 31v21m23-21v21" stroke="white" stroke-width="8" stroke-linecap="round"/></svg></span><span class="name">TWITCH</span></button>
+ <button class="tile youtube" data-action="youtube"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="9" y="22" width="82" height="56" rx="16" fill="none" stroke="white" stroke-width="7"/><path d="m43 36 25 14-25 14z" fill="white"/></svg></span><span class="name">YOUTUBE</span></button>
+ <button class="tile browser" data-action="browser"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="white" stroke-width="6"/><path d="M12 50h76M50 12c12 11 18 24 18 38S62 77 50 88M50 12C38 23 32 36 32 50s6 27 18 38" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/><path d="M20 31h60M20 69h60" fill="none" stroke="white" stroke-width="3" opacity=".65"/></svg></span><span class="name">БРАУЗЕР</span></button>
+</section>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="panel"><h2 id="modalTitle">Сообщение</h2><p id="modalText"></p><button id="modalClose">Закрыть · OK</button></div></div>
+<script src="webOSTVjs-1.2.13/webOSTV.js"></script>
+<script>
+(function(){
+ 'use strict';
+ const TZ='Asia/Yekaterinburg';
+ const tiles=[...document.querySelectorAll('.tile')];
+ const modal=document.getElementById('modal');let selected=0,modalOpen=false;
+ try{const saved=Number(localStorage.getItem('lg501_selected'));if(Number.isInteger(saved)&&saved>=0&&saved<tiles.length)selected=saved;}catch(e){}
+ function selectTile(i){selected=(i+tiles.length)%tiles.length;tiles.forEach((t,n)=>t.classList.toggle('selected',n===selected));try{localStorage.setItem('lg501_selected',String(selected));}catch(e){}}
+ function message(title,text){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;modal.classList.add('show');modalOpen=true;document.getElementById('modalClose').focus();}
+ function closeModal(){modal.classList.remove('show');modalOpen=false;tiles[selected].focus();}
+ document.getElementById('modalClose').addEventListener('click',closeModal);
+ function launchWebOS(id,params){
+  if(window.webOS&&webOS.service&&webOS.service.request){
+   webOS.service.request('luna://com.webos.applicationManager',{method:'launch',parameters:{id:id,params:params||{}},onSuccess:function(){},onFailure:function(err){message('Не удалось запустить', 'webOS не выполнила запуск приложения ('+(err.errorText||err.errorCode||'ошибка')+'). Проверьте, установлено ли приложение.');}});
+   return true;
+  }
+  return false;
+ }
+ function launchUrl(url){try{window.location.href=url;}catch(e){message('Запуск недоступен','Не удалось открыть '+url);}}
+ function runAction(action){
+  switch(action){
+   case 'hdmi1': if(!launchWebOS('com.webos.app.hdmi1')) message('Xbox · HDMI 1','Команда переключения HDMI доступна только внутри приложения на телевизоре LG webOS.'); break;
+   case 'hdmi2': if(!launchWebOS('com.webos.app.hdmi2')) message('ПК · HDMI 2','Команда переключения HDMI доступна только внутри приложения на телевизоре LG webOS.'); break;
+   case 'youtube': if(!launchWebOS('youtube.leanback.v4')) launchUrl('https://www.youtube.com/tv'); break;
+   case 'kinopoisk': launchUrl('https://www.kinopoisk.ru/'); break;
+   case 'vk': launchUrl('https://vkvideo.ru/'); break;
+   case 'twitch': launchUrl('https://www.twitch.tv/'); break;
+   case 'browser': launchUrl('https://www.google.com/'); break;
+   case 'exit': message('Выход из LG SHELL','Обычное приложение webOS не может гарантированно закрыть себя и заменить системный Home. Используйте кнопку Home на Magic Remote, чтобы вернуться на главный экран телевизора.'); break;
+  }
+ }
+ tiles.forEach((tile,i)=>tile.addEventListener('click',()=>{selectTile(i);runAction(tile.dataset.action);}));
+ document.addEventListener('keydown',function(e){const k=e.key;if(modalOpen){if(k==='Escape'||k==='Backspace'||k==='BrowserBack'||k==='Enter'){e.preventDefault();closeModal();}return;}if(k==='ArrowRight'){e.preventDefault();selectTile(selected+1);}else if(k==='ArrowLeft'){e.preventDefault();selectTile(selected-1);}else if(k==='Enter'){e.preventDefault();runAction(tiles[selected].dataset.action);}else if(k==='Escape'||k==='Backspace'||k==='BrowserBack'){e.preventDefault();message('LG SHELL 5.2.2','Для возврата на главный экран телевизора нажмите кнопку Home на пульте Magic Remote.');}});
+ function updateClock(){
+  var now=new Date(), time='', hour=now.getHours();
+  try{
+   time=new Intl.DateTimeFormat('ru-RU',{timeZone:TZ,hour:'2-digit',minute:'2-digit',hour12:false}).format(now);
+   hour=parseInt(new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',hour12:false}).format(now),10);
+  }catch(err){
+   time=('0'+now.getHours()).slice(-2)+':'+('0'+now.getMinutes()).slice(-2);
+  }
+  document.getElementById('clock').textContent=time;
+  var period,label;
+  if(hour>=6&&hour<11){period='morning';label='УТРО';}
+  else if(hour>=11&&hour<17){period='day';label='ДЕНЬ';}
+  else if(hour>=17&&hour<21){period='evening';label='ВЕЧЕР';}
+  else{period='night';label='НОЧЬ';}
+  var previousPeriod=document.body.getAttribute('data-period');
+  if(previousPeriod && previousPeriod!==period){
+   var fadeLayer=document.getElementById('sceneFade');
+   if(fadeLayer){
+    fadeLayer.style.backgroundImage='url("bg_'+previousPeriod+'.jpg")';
+    fadeLayer.style.opacity='1';
+    window.setTimeout(function(){
+     document.body.setAttribute('data-period',period);
+     document.documentElement.style.setProperty('--period-label','"'+label+'"');
+     window.setTimeout(function(){fadeLayer.style.opacity='0';},60);
+    },40);
+   }else{
+    document.body.setAttribute('data-period',period);
+    document.documentElement.style.setProperty('--period-label','"'+label+'"');
+   }
+  }else{
+   document.body.setAttribute('data-period',period);
+   document.documentElement.style.setProperty('--period-label','"'+label+'"');
+  }
+ }
+ // Set the clock and atmosphere first; optional star animation must never block the interface.
+ updateClock();
+ setInterval(updateClock,15000);
+ selectTile(selected);
+ // Decorative star field; guarded for older webOS browser implementations.
+ try{
+  var canvas=document.getElementById('stars'),ctx=canvas&&canvas.getContext?canvas.getContext('2d'):null,stars=[];
+  if(ctx){
+   function resizeStars(){
+    var dpr=Math.min(window.devicePixelRatio||1,2);
+    canvas.width=Math.floor(window.innerWidth*dpr);canvas.height=Math.floor(window.innerHeight*dpr);
+    if(ctx.setTransform)ctx.setTransform(dpr,0,0,dpr,0,0);
+    stars=[];
+    var count=Math.max(70,Math.floor(window.innerWidth*window.innerHeight/11000));
+    for(var i=0;i<count;i++)stars.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,r:Math.random()*1.35+.25,a:Math.random()*.55+.2,s:Math.random()*.018+.004});
+   }
+   function drawStars(){
+    ctx.clearRect(0,0,window.innerWidth,window.innerHeight);
+    for(var i=0;i<stars.length;i++){
+     var s=stars[i];s.a+=s.s;if(s.a>.85||s.a<.15)s.s*=-1;
+     ctx.globalAlpha=s.a;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();
+    }
+    ctx.globalAlpha=1;
+    if(window.requestAnimationFrame)window.requestAnimationFrame(drawStars);
+   }
+   window.addEventListener('resize',resizeStars);resizeStars();
+   if(window.requestAnimationFrame)window.requestAnimationFrame(drawStars);
+  }
+ }catch(starError){}
+})();
+</script>
+</body>
+</html>

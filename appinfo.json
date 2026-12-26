@@ -1,0 +1,10 @@
+{
+  "id": "com.lgshell.launcher5",
+  "version": "5.2.6",
+  "vendor": "LG SHELL Project",
+  "type": "web",
+  "main": "index.html",
+  "title": "LG SHELL 5.2.6",
+  "icon": "icon.png",
+  "largeIcon": "largeIcon.png"
+}

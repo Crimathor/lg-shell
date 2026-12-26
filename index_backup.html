@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#050914">
+<title>LG SHELL 5.1.1</title>
+<style>
+:root{color-scheme:dark;--accent:#8dbbff;--muted:#aebbd0;--panel:rgba(9,17,34,.78)}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#050914;color:#fff;font-family:Arial,Helvetica,sans-serif}
+body{position:relative;background:radial-gradient(ellipse at 70% 20%,#19355d 0,transparent 42%),radial-gradient(ellipse at 15% 80%,#211b4b 0,transparent 48%),linear-gradient(135deg,#050914,#0b1630 60%,#050914);transition:background 1.8s ease}
+body[data-period="morning"]{background:radial-gradient(ellipse at 70% 20%,#9a654d 0,transparent 42%),radial-gradient(ellipse at 15% 80%,#49385b 0,transparent 48%),linear-gradient(135deg,#171526,#3a3048 60%,#10172b)}
+body[data-period="day"]{background:radial-gradient(ellipse at 70% 20%,#386b9d 0,transparent 42%),radial-gradient(ellipse at 15% 80%,#274f72 0,transparent 48%),linear-gradient(135deg,#09182b,#16334d 60%,#071321)}
+body[data-period="evening"]{background:radial-gradient(ellipse at 70% 20%,#a65350 0,transparent 42%),radial-gradient(ellipse at 15% 80%,#54345f 0,transparent 48%),linear-gradient(135deg,#170f27,#42233e 60%,#0d1426)}
+#stars{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.72}
+header{position:absolute;z-index:1;top:0;left:0;right:0;display:flex;justify-content:flex-start;align-items:flex-start;padding:4.2vh 4.5vw}
+.topbar .status{display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:clamp(12px,1.8vh,20px);min-width:0;padding:0;text-align:left}
+.clock{font-size:clamp(160px,13vw,220px);font-weight:700;font-variant-numeric:tabular-nums;line-height:.92;letter-spacing:-.055em;text-shadow:0 4px 30px #0007}
+.weather{display:flex;justify-content:flex-start;align-items:center;margin:0;color:#e1e9f6}
+.weather .wi{width:clamp(72px,6vw,92px);height:clamp(72px,6vw,92px);flex:0 0 auto;display:flex;align-items:center;justify-content:center;filter:drop-shadow(0 5px 18px #7acbff55)}
+.weather .wi svg{width:100%;height:100%;display:block}
+
+.brand{font-size:clamp(22px,2.1vw,34px);font-weight:800;letter-spacing:.18em}.brand span{color:var(--accent)}
+ 
+.hero{position:absolute;left:6vw;top:26%;width:58%;z-index:1}.eyebrow{color:var(--accent);letter-spacing:.32em;font-size:clamp(11px,.9vw,15px);font-weight:700}.hero h1{font-size:clamp(42px,5.2vw,78px);line-height:1.04;margin:18px 0 15px;letter-spacing:-.035em}.hero p{color:#d0d9e8;font-size:clamp(15px,1.35vw,21px);line-height:1.55;margin:0;max-width:760px}
+.dock{position:absolute;z-index:2;bottom:8%;display:flex;align-items:stretch;gap:12px;padding:14px;border:1px solid #ffffff30;border-radius:25px;background:rgba(5,12,25,.62);backdrop-filter:blur(16px);box-shadow:0 18px 55px #0005;min-width:0}
+.deviceDock{left:3.3vw;width:34%;}.appDock{left:39%;right:3.3vw;}
+.tile{height:clamp(164px,21vh,228px);min-width:0;flex:1 1 0;border:1px solid #ffffff22;border-radius:26px;background:linear-gradient(155deg,rgba(24,34,55,.94),rgba(7,13,26,.94));display:flex;flex-direction:column;align-items:center;justify-content:center;gap:15px;cursor:pointer;transition:transform .16s,border-color .16s,background .16s,box-shadow .16s;outline:none;color:#fff;padding:16px 8px;box-shadow:0 10px 28px #0005}
+.tile .ico{width:clamp(86px,8.2vw,124px);height:clamp(86px,8.2vw,124px);display:flex;align-items:center;justify-content:center;line-height:1;border-radius:27px;background:var(--icon-bg,#30415c);box-shadow:inset 0 1px 0 #ffffff35,0 8px 22px #0005}.tile .ico svg{width:68%;height:68%;display:block;overflow:visible}.tile .ico svg *{vector-effect:non-scaling-stroke}.tile .name{font-size:clamp(16px,1.35vw,23px);font-weight:800;text-align:center;white-space:normal;letter-spacing:.015em}.tile.selected,.tile:focus{transform:translateY(-7px) scale(1.045);border-color:var(--glow,#fff);background:linear-gradient(155deg,rgba(38,53,82,.98),rgba(9,17,34,.98));box-shadow:0 0 0 2px var(--glow,#ffffff55),0 16px 38px #0008}
+.xbox{--glow:#35d66f;--icon-bg:#107c10}.pc{--glow:#ff5364;--icon-bg:#a90e24}.kino{--glow:#ff963b;--icon-bg:#ff7900}.vk{--glow:#58a7ff;--icon-bg:#2787f5}.twitch{--glow:#b58aff;--icon-bg:#9146ff}.youtube{--glow:#ff5555;--icon-bg:#e62117}.browser{--glow:#8dbbff;--icon-bg:#24476f}.exit{--glow:#d7e2f2;--icon-bg:#46546a}
+footer{position:absolute;z-index:1;bottom:3.2%;left:5vw;right:5vw;display:flex;justify-content:space-between;gap:20px;color:#aebbd0;font-size:clamp(11px,.85vw,14px)}
+.modal{display:none;position:absolute;inset:0;z-index:5;align-items:center;justify-content:center;background:#000b;padding:24px}.modal.show{display:flex}.panel{width:min(720px,88vw);padding:30px 34px;border-radius:22px;background:#111f39;border:1px solid #ffffff44;box-shadow:0 25px 80px #0009}.panel h2{margin:0 0 14px;font-size:27px}.panel p{white-space:pre-line;color:#d0d9e8;line-height:1.65;font-size:17px}.panel button{margin-top:8px;padding:12px 25px;border:0;border-radius:22px;background:#dce9ff;color:#101a2d;font-weight:700;font-size:15px}
+@media(max-width:1100px){.deviceDock{left:2.5vw;width:34%;}.appDock{left:38%;right:2.5vw}.dock{bottom:8%;gap:7px;padding:9px}.tile{height:clamp(132px,17vh,176px);border-radius:20px}.tile .ico{width:clamp(68px,6vw,88px);height:clamp(68px,6vw,88px);border-radius:20px}.tile .name{font-size:clamp(12px,1.1vw,16px)}.hero{top:22%;width:80%}}
+@media(max-width:760px){.topbar{padding:4vh 4vw}.topbar .status{gap:12px}.clock{font-size:clamp(116px,15vw,160px)}.deviceDock,.appDock{position:absolute;left:3vw;right:3vw;width:auto}.deviceDock{bottom:23%}.appDock{bottom:6%}.appDock .tile{min-width:0}.hero{top:19%;width:90%}}
+@media(max-height:700px){.hero{top:22%}.hero h1{font-size:42px}.dock{bottom:6%}.tile{height:100px}.topbar{padding-top:3vh}.topbar .status{gap:10px}.clock{font-size:clamp(136px,11vw,180px)}}
+</style>
+</head>
+<body data-period="night">
+<canvas id="stars"></canvas>
+<header class="topbar">
+ <div class="status">
+  <div class="clock" id="clock">--:--</div>
+  <div class="weather" aria-label="Погода">
+   <span class="wi" id="weatherIcon" aria-hidden="true"></span>
+  </div>
+ </div>
+</header>
+<section class="dock deviceDock" id="deviceDock" aria-label="Подключённые устройства">
+ <button class="tile xbox selected" data-action="hdmi1" aria-label="Xbox, HDMI 1"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M22 25c9-8 18-11 28-11s19 3 28 11c-8-3-18 0-28 8-10-8-20-11-28-8Z" fill="none" stroke="white" stroke-width="6" stroke-linejoin="round"/><path d="M17 34c-9 13-7 32 4 44 5 6 11 10 18 13-7-10-12-20-15-30-3-10-5-19-7-27Zm66 0c9 13 7 32-4 44-5 6-11 10-18 13 7-10 12-20 15-30 3-10 5-19 7-27Z" fill="white"/><path d="M31 38c7 3 14 9 19 15 5-6 12-12 19-15M30 78l20-25 20 25" fill="none" stroke="#107c10" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="name">XBOX · HDMI 1</span></button>
+ <button class="tile pc" data-action="hdmi2" aria-label="ПК, HDMI 2"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="12" y="16" width="76" height="54" rx="6" fill="none" stroke="white" stroke-width="6"/><path d="M38 85h24M50 70v15M30 85h40" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/><path d="M22 26h56v34H22z" fill="white" opacity=".12"/></svg></span><span class="name">ПК · HDMI 2</span></button>
+ <button class="tile exit" data-action="exit"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M53 18H24a8 8 0 0 0-8 8v48a8 8 0 0 0 8 8h29" fill="none" stroke="white" stroke-width="7" stroke-linecap="round"/><path d="M48 50h39m-15-15 15 15-15 15" fill="none" stroke="white" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="name">ВЫХОД</span></button>
+</section>
+<section class="dock appDock" id="appDock" aria-label="Приложения">
+ <button class="tile kino" data-action="kinopoisk"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="14" y="22" width="72" height="56" rx="8" fill="none" stroke="white" stroke-width="6"/><path d="M14 39h72M32 22l-9 17m29-17-9 17m29-17-9 17" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/><path d="m43 48 22 13-22 13z" fill="white"/></svg></span><span class="name">КИНОПОИСК</span></button>
+ <button class="tile vk" data-action="vk"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M17 31c2-6 5-8 11-8h8c4 0 6 2 7 6 4 13 8 20 13 20 3 0 4-3 4-8V33c0-7-2-9-8-10v-1h23c5 0 7 2 7 7v20c0 3 1 4 3 4 4 0 10-12 14-22 2-5 4-7 9-7h4c4 0 6 2 4 7-4 12-11 23-19 32 8 6 14 14 19 24 2 4 0 7-5 7h-8c-5 0-8-2-11-7-5-8-9-12-13-12-3 0-4 2-4 7v5c0 5-2 7-7 7h-5C37 94 24 73 17 42c-1-5 0-8 0-11Z" fill="white" transform="translate(1 0) scale(.94)"/></svg></span><span class="name">VK ВИДЕО</span></button>
+ <button class="tile twitch" data-action="twitch"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M20 14h68v53H55L37 84V67H20z" fill="none" stroke="white" stroke-width="7" stroke-linejoin="round"/><path d="M43 31v21m23-21v21" stroke="white" stroke-width="8" stroke-linecap="round"/></svg></span><span class="name">TWITCH</span></button>
+ <button class="tile youtube" data-action="youtube"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><rect x="9" y="22" width="82" height="56" rx="16" fill="none" stroke="white" stroke-width="7"/><path d="m43 36 25 14-25 14z" fill="white"/></svg></span><span class="name">YOUTUBE</span></button>
+ <button class="tile browser" data-action="browser"><span class="ico"><svg viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="38" fill="none" stroke="white" stroke-width="6"/><path d="M12 50h76M50 12c12 11 18 24 18 38S62 77 50 88M50 12C38 23 32 36 32 50s6 27 18 38" fill="none" stroke="white" stroke-width="5" stroke-linecap="round"/><path d="M20 31h60M20 69h60" fill="none" stroke="white" stroke-width="3" opacity=".65"/></svg></span><span class="name">БРАУЗЕР</span></button>
+</section>
+<div class="modal" id="modal" role="dialog" aria-modal="true"><div class="panel"><h2 id="modalTitle">Сообщение</h2><p id="modalText"></p><button id="modalClose">Закрыть · OK</button></div></div>
+<script src="webOSTVjs-1.2.13/webOSTV.js"></script>
+<script>
+(function(){
+ 'use strict';
+ const TZ='Asia/Yekaterinburg';
+ const tiles=[...document.querySelectorAll('.tile')];
+ const modal=document.getElementById('modal');let selected=0,modalOpen=false;
+ try{const saved=Number(localStorage.getItem('lg501_selected'));if(Number.isInteger(saved)&&saved>=0&&saved<tiles.length)selected=saved;}catch(e){}
+ function selectTile(i){selected=(i+tiles.length)%tiles.length;tiles.forEach((t,n)=>t.classList.toggle('selected',n===selected));try{localStorage.setItem('lg501_selected',String(selected));}catch(e){}}
+ function message(title,text){document.getElementById('modalTitle').textContent=title;document.getElementById('modalText').textContent=text;modal.classList.add('show');modalOpen=true;document.getElementById('modalClose').focus();}
+ function closeModal(){modal.classList.remove('show');modalOpen=false;tiles[selected].focus();}
+ document.getElementById('modalClose').addEventListener('click',closeModal);
+ function launchWebOS(id,params){
+  if(window.webOS&&webOS.service&&webOS.service.request){
+   webOS.service.request('luna://com.webos.applicationManager',{method:'launch',parameters:{id:id,params:params||{}},onSuccess:function(){},onFailure:function(err){message('Не удалось запустить', 'webOS не выполнила запуск приложения ('+(err.errorText||err.errorCode||'ошибка')+'). Проверьте, установлено ли приложение.');}});
+   return true;
+  }
+  return false;
+ }
+ function launchUrl(url){try{window.location.href=url;}catch(e){message('Запуск недоступен','Не удалось открыть '+url);}}
+ function runAction(action){
+  switch(action){
+   case 'hdmi1': if(!launchWebOS('com.webos.app.hdmi1')) message('Xbox · HDMI 1','Команда переключения HDMI доступна только внутри приложения на телевизоре LG webOS.'); break;
+   case 'hdmi2': if(!launchWebOS('com.webos.app.hdmi2')) message('ПК · HDMI 2','Команда переключения HDMI доступна только внутри приложения на телевизоре LG webOS.'); break;
+   case 'youtube': if(!launchWebOS('youtube.leanback.v4')) launchUrl('https://www.youtube.com/tv'); break;
+   case 'kinopoisk': launchUrl('https://www.kinopoisk.ru/'); break;
+   case 'vk': launchUrl('https://vkvideo.ru/'); break;
+   case 'twitch': launchUrl('https://www.twitch.tv/'); break;
+   case 'browser': launchUrl('https://www.google.com/'); break;
+   case 'exit': message('Выход из LG SHELL','Обычное приложение webOS не может гарантированно закрыть себя и заменить системный Home. Используйте кнопку Home на Magic Remote, чтобы вернуться на главный экран телевизора.'); break;
+  }
+ }
+ tiles.forEach((tile,i)=>tile.addEventListener('click',()=>{selectTile(i);runAction(tile.dataset.action);}));
+ document.addEventListener('keydown',function(e){const k=e.key;if(modalOpen){if(k==='Escape'||k==='Backspace'||k==='BrowserBack'||k==='Enter'){e.preventDefault();closeModal();}return;}if(k==='ArrowRight'){e.preventDefault();selectTile(selected+1);}else if(k==='ArrowLeft'){e.preventDefault();selectTile(selected-1);}else if(k==='Enter'){e.preventDefault();runAction(tiles[selected].dataset.action);}else if(k==='Escape'||k==='Backspace'||k==='BrowserBack'){e.preventDefault();message('LG SHELL 5.0','Для возврата на главный экран телевизора нажмите кнопку Home на пульте Magic Remote.');}});
+ function updateClock(){const now=new Date();const time=new Intl.DateTimeFormat('ru-RU',{timeZone:TZ,hour:'2-digit',minute:'2-digit'}).format(now);document.getElementById('clock').textContent=time;const parts=new Intl.DateTimeFormat('en-GB',{timeZone:TZ,hour:'2-digit',hourCycle:'h23'}).formatToParts(now);const hour=Number(parts.find(p=>p.type==='hour').value);let period,label;if(hour>=5&&hour<11){period='morning';label='УТРО';}else if(hour>=11&&hour<17){period='day';label='ДЕНЬ';}else if(hour>=17&&hour<22){period='evening';label='ВЕЧЕР';}else{period='night';label='НОЧЬ';}document.body.dataset.period=period;}
+ const weatherCity='Екатеринбург';
+ const weatherCodes={0:'sun',1:'sun',2:'partly',3:'cloud',45:'fog',48:'fog',51:'rain',53:'rain',55:'rain',61:'rain',63:'rain',65:'rain',71:'snow',73:'snow',75:'snow',80:'rain',81:'rain',82:'storm',95:'storm'};
+ function weatherSvg(kind){
+  const sun='<circle cx="39" cy="36" r="14" fill="#ffd36a"/><g stroke="#ffd36a" stroke-width="4" stroke-linecap="round"><path d="M39 8v-6M39 70v-6M11 36H5M73 36h-6M19 16l-5-5M64 61l-5-5M59 16l5-5M14 61l5-5"/></g>';
+  const cloud='<path d="M24 70h43a17 17 0 0 0 0-34 24 24 0 0 0-46-2A19 19 0 0 0 24 70Z" fill="#eaf4ff" stroke="#a9c9ed" stroke-width="3" stroke-linejoin="round"/>';
+  let body='';
+  if(kind==='sun') body=sun;
+  else if(kind==='partly') body=sun+'<path d="M39 73h34a15 15 0 0 0 0-30 21 21 0 0 0-39-3" fill="#eaf4ff" stroke="#a9c9ed" stroke-width="3" stroke-linejoin="round"/>';
+  else if(kind==='cloud') body=cloud;
+  else if(kind==='fog') body=cloud+'<g stroke="#a9c9ed" stroke-width="4" stroke-linecap="round"><path d="M16 80h56M24 89h43"/></g>';
+  else if(kind==='snow') body=cloud+'<g fill="#8edcff"><circle cx="29" cy="82" r="4"/><circle cx="49" cy="88" r="4"/><circle cx="68" cy="80" r="4"/></g>';
+  else if(kind==='storm') body=cloud+'<path d="m48 68-14 21h14l-4 14 23-28H53l7-7Z" fill="#ffd36a" stroke="#ffd36a" stroke-linejoin="round"/>';
+  else body=cloud+'<g stroke="#79cfff" stroke-width="4" stroke-linecap="round"><path d="m31 76-6 11m25-11-6 11m25-11-6 11"/></g>';
+  return '<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">'+body+'</svg>';
+ }
+ async function updateWeather(){const icon=document.getElementById('weatherIcon');try{const url='https://api.open-meteo.com/v1/forecast?latitude=56.8389&longitude=60.6057&current=weather_code&timezone=Asia%2FYekaterinburg';const response=await fetch(url,{cache:'no-store'});if(!response.ok)throw new Error('HTTP '+response.status);const data=await response.json();icon.innerHTML=weatherSvg(weatherCodes[data.current.weather_code]||'cloud');}catch(e){icon.innerHTML=weatherSvg('cloud');}}
+ // Decorative star field; no external assets required.
+ const canvas=document.getElementById('stars'),ctx=canvas.getContext('2d');let stars=[];function resizeStars(){const dpr=Math.min(window.devicePixelRatio||1,2);canvas.width=Math.floor(innerWidth*dpr);canvas.height=Math.floor(innerHeight*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);stars=Array.from({length:Math.max(70,Math.floor(innerWidth*innerHeight/11000))},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*1.35+.25,a:Math.random()*.55+.2,s:Math.random()*.018+.004}));}function drawStars(){ctx.clearRect(0,0,innerWidth,innerHeight);for(const s of stars){s.a+=s.s;if(s.a>.85||s.a<.15)s.s*=-1;ctx.globalAlpha=s.a;ctx.fillStyle='#fff';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill();}ctx.globalAlpha=1;requestAnimationFrame(drawStars);}window.addEventListener('resize',resizeStars);resizeStars();drawStars();
+ updateClock();setInterval(updateClock,15000);updateWeather();setInterval(updateWeather,30*60*1000);selectTile(selected);
+})();
+</script>
+</body>
+</html>
